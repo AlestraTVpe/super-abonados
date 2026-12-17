@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Abonados | Alestra TV</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="toolbar"><strong>SUPER ABONADOS <span> / ALESTRA TV</span></strong><div class="buttons"><button id="togglePanel" aria-controls="hostPanel" aria-expanded="true">Ocultar panel</button><button id="full">Pantalla completa</button></div></header>
+<div id="workspace" class="workspace">
+<section id="stage" aria-label="Ruleta de Super Abonados">
+<div class="stage-inner">
+<canvas id="scene" width="1648" height="928" aria-label="Ruleta y resultados"></canvas>
+<canvas id="fx" width="1648" height="928" aria-hidden="true"></canvas>
+<button id="action" class="stage-action" disabled>CARGA LOS ABONADOS</button>
+<button id="exitFull" title="Salir de pantalla completa" hidden>✕</button>
+<div id="modal" class="modal" hidden>
+<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<h2 id="modalTitle">¡TIEMPO AGOTADO!</h2><p id="expiredName"></p><h3>¿A GIRAR DE NUEVO?</h3>
+<button id="retry">GIRAR DE NUEVO</button><p class="muted">Se elimina al candidato anterior y se mantienen los dos runner-ups.</p>
+</div></div></div></section>
+<aside id="hostPanel" class="controls" aria-label="Panel del host">
+<div class="setup">
+<h2>Administrar abonados</h2>
+<label for="names">Pega los nombres de usuario</label>
+<textarea id="names" rows="8" spellcheck="false" autocapitalize="none" placeholder="@ArturitoGamers&#10;@Pepe123&#10;@MariaPeru&#10;@CarlosTV"></textarea>
+<p class="muted">Usa @ seguido del nombre sin espacios. Separa los usuarios con saltos de línea o espacios.</p>
+<div class="count"><strong id="validCount">0 abonados válidos</strong><small id="ignoredCount"></small></div>
+<details id="previewDetails"><summary>Ver lista válida</summary><ul id="validList"></ul></details>
+<button id="load" class="primary">CARGAR ABONADOS</button>
+<div class="buttons secondary"><button id="demo">12 de prueba</button><button id="sound" aria-pressed="true">Sonido: activado</button><button id="export">Exportar historial</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="muted">Los datos se guardan solo en este navegador. No se envían a GitHub. Se necesitan al menos 3 usuarios distintos.</p>
+</div>
+<div class="history"><h2>Historial</h2><ol id="history"></ol><p class="muted">El host verifica el chat manualmente.</p></div>
+</aside>
+</div>
+</main>
+<script src="ruleta.js" defer></script>
+</body></html>
