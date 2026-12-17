@@ -29,3 +29,16 @@ details{font-size:13px;color:#c8c8d4;margin:0 0 12px}
 #stage:fullscreen{border-radius:0}
 @media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr) 250px;gap:8px}.controls{padding:12px}.toolbar strong span{display:none}}
 @media(max-width:700px){main{padding:6px}.workspace{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}.toolbar button{font-size:12px;padding:8px}.controls{padding:14px}}
+.stage-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: clamp(8px, 2.25cqw, 40px);
+    line-height: 1;
+    padding: 0;
+}
+
+.stage-action:disabled {
+    font-size: clamp(8px, 2cqw, 36px);
+}
