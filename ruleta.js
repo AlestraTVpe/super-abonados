@@ -3,8 +3,8 @@ const $=id=>document.getElementById(id), cv=$('scene'), ctx=cv.getContext('2d'),
 const W=1648,H=928,CX=859,CY=397,R=301,TAU=Math.PI*2, POINTER=Math.atan2(535-CY,597-CX), KEY='super-abonados-v2';
 const art=new Image();art.src='assets/approved-art.webp';let ready=false,rotation=0,anim=null,particles=[],sound=true,audio=null,lastTick=-1;
 const empty=()=>({all:[],pool:[],runners:[],candidate:null,winner:null,phase:'idle',deadline:0,history:[],pending:null,displayPool:null,displayRotation:0,confirmedSeconds:0});
-let s=empty();try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.pool)&&Array.isArray(saved.history))s={...empty(),...saved};}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){$('status').textContent='No se pudo guardar la sesión en este navegador.';}}
+let s=empty();try{const saved=JSON.parse(sessionStorage.getItem(KEY));if(saved&&Array.isArray(saved.pool)&&Array.isArray(saved.history))s={...empty(),...saved};}catch(e){}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(s));}catch(e){$('status').textContent='No se pudo guardar la sesión en este navegador.';}}
 function norm(a){return (a%TAU+TAU)%TAU;}
 function randomInt(n){const a=new Uint32Array(1), limit=4294967296-(4294967296%n);do{crypto.getRandomValues(a);}while(a[0]>=limit);return a[0]%n;}
 function log(type,name){s.history.push({type,name,time:new Date().toISOString()});}
