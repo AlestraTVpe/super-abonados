@@ -120,3 +120,5 @@ button{background:#173a35;border-color:#51756d}
   .stage-action,.stage-action:disabled,.stage-action:hover:not(:disabled){top:auto;bottom:1.4009%;min-height:44px;touch-action:manipulation}
   #hub{touch-action:manipulation}
 }
+
+.instructions{font-size:13px;line-height:1.4;margin:8px 0 12px}.instructions summary{font-weight:bold;cursor:pointer}.instructions ol{padding-left:20px;margin:8px 0}.instructions p{margin:6px 0}.instructions li{margin:4px 0}#resetDraw{min-height:44px;border:1px solid #e5b96d}

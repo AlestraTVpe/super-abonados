@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Super Abonados · Año Nuevo 2027 | Alestra TV</title>
-<link rel="stylesheet" href="style.css?v=2027-popup-anclado">
+<link rel="stylesheet" href="style.css?v=2027-fiesta-v2">
 </head>
 <body>
 <main>
@@ -40,13 +40,13 @@
 <aside id="hostPanel" class="controls" aria-label="Panel del host">
 <div class="setup">
 <h2>Administrar abonados</h2>
-<label for="names">Pega los nombres de usuario</label>
+<details open class="instructions"><summary>Cómo usar la ruleta</summary><ol><li>Pega los usuarios con @, uno por línea.</li><li>Pulsa CARGAR ABONADOS.</li><li>Toca a Julio G o GIRAR RULETA. Los primeros dos giros son suplentes.</li><li>En el tercer giro, confirma al ganador si responde en 60 segundos. Si no responde, pulsa GIRAR DE NUEVO.</li><li>Exporta el historial y pulsa Resetear sorteo para comenzar de cero con la misma lista.</li></ol><p>En iPhone o tablet, activa el sonido y sube el volumen multimedia. Puedes girar el dispositivo horizontalmente.</p></details><label for="names">Pega los nombres de usuario</label>
 <textarea id="names" rows="8" spellcheck="false" autocapitalize="none" placeholder="@Usuario2027&#10;@Pepe123&#10;@MariaPeru&#10;@CarlosTV"></textarea>
 <p class="muted">Usa @ seguido del nombre sin espacios. Separa los usuarios con saltos de línea o espacios.</p>
 <div class="count"><strong id="validCount">0 abonados válidos</strong><small id="ignoredCount"></small></div>
 <details id="previewDetails"><summary>Ver lista válida</summary><ul id="validList"></ul></details>
 <button id="load" class="primary">CARGAR ABONADOS</button>
-<div class="buttons secondary"><button id="demo">12 de prueba</button><button id="sound" aria-pressed="true">Sonido: activado</button><button id="export">Exportar historial</button></div>
+<div class="buttons secondary"><button id="demo">12 de prueba</button><button id="sound" aria-pressed="true">Sonido: activado</button><button id="resetDraw">Resetear sorteo</button><button id="export">Exportar historial</button></div>
 <p id="status" role="status" aria-live="polite"></p>
 <p class="muted">Los datos se guardan solo en esta pestaña. No se envían a GitHub. Se necesitan al menos 3 usuarios distintos.</p>
 </div>
@@ -54,5 +54,5 @@
 </aside>
 </div>
 </main>
-<script src="ruleta.js?v=2027-popup-anclado" defer></script>
+<script src="ruleta.js?v=2027-fiesta-v2" defer></script>
 </body></html>
