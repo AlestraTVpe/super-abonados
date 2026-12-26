@@ -42,3 +42,81 @@ details{font-size:13px;color:#c8c8d4;margin:0 0 12px}
 .stage-action:disabled {
     font-size: clamp(8px, 2cqw, 36px);
 }
+
+/* Año Nuevo 2027 · midnight emerald / champagne */
+:root{color-scheme:dark;--gold:#f6de9c;--mint:#9fe8cf;--ink:#061611}
+body{background:radial-gradient(ellipse at top,#173c35,#081a19 55%,#040c10);color:#f6f7ef}
+.toolbar strong{color:var(--gold)}.toolbar strong span{color:#a5bcb8}
+.controls{background:#0e2525;border-color:#31504a;box-shadow:0 14px 35px #0004}
+.controls textarea{background:#081a1a;border-color:#35534e}
+button{background:#173a35;border-color:#51756d}
+.primary,.stage-action{background:linear-gradient(135deg,#f7e5ac,#d2aa61);color:#132821;border-color:#fff1c7;text-shadow:none;box-shadow:0 4px 12px #0008,inset 0 1px #fff8}
+.primary:hover,.stage-action:hover:not(:disabled){filter:brightness(1.08)}
+.count{color:var(--gold)}
+#hub{position:absolute;left:44%;top:29%;width:16.2%;height:28.5%;padding:0;border:none;background:transparent;border-radius:50%;z-index:2;box-shadow:none}
+#hub:disabled{pointer-events:none}
+#hub:hover:not(:disabled){box-shadow:0 0 30px #fff3a98c}
+#stage{border:1px solid #466b61}
+#stage:fullscreen{border:0}
+[hidden]{display:none!important}
+/* Compact winner popup anchored to the actual wheel rather than the viewport center. */
+#winnerPopup{
+  position:fixed;inset:auto;left:var(--popup-x,50vw);top:var(--popup-y,50vh);
+  transform:translate(-50%,-50%);margin:0;
+  width:var(--popup-width,360px);height:fit-content;max-width:calc(100vw - 12px);
+  max-height:var(--popup-max-height,calc(100dvh - 12px));
+  border:2px solid #dfc380;border-radius:14px;padding:14px;
+  color:#f8f3dc;background:radial-gradient(ellipse at 50% 18%,#205646 0%,#0a2d26 54%,#071d19 100%);
+  box-shadow:0 10px 36px #0008,0 0 20px #dcb76b44;overflow:auto;isolation:isolate;container-type:inline-size
+}
+#winnerPopup[open]{display:flex;align-items:center;justify-content:center;animation:popupReveal .22s ease-out}
+#winnerPopup::backdrop{background:rgba(2,12,10,.12)}
+#winnerPopup::before{content:"";position:absolute;inset:5px;border:1px solid #d9c58a48;border-radius:9px;pointer-events:none;z-index:2}
+#popupFx{width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
+.winner-content{width:100%;position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:0;margin:auto}
+.winner-brand{font-size:10px;letter-spacing:.12em;font-weight:850;color:#e6ce8e}
+.winner-brand span{padding:0 .35em;color:#81cbb3}
+#popupTitle{font-size:clamp(17px,7.2cqw,27px);line-height:1.05;letter-spacing:-.035em;margin:0;font-weight:950;font-style:italic;text-wrap:balance;text-shadow:0 3px 12px #0008}
+#popupName{max-width:100%;font-size:clamp(22px,10.5cqw,40px);line-height:1.06;letter-spacing:-.03em;font-weight:950;margin:0;color:#ffdf95;overflow-wrap:anywhere;text-shadow:0 0 24px #e7c15c44,0 3px 8px #0009}
+#timerBlock{width:min(245px,86%);margin:0 auto}
+#popupClock{font:950 clamp(34px,17cqw,64px)/.96 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.045em;color:#fff;transition:color .2s}
+.timer-track{width:100%;height:5px;background:#d4efdc25;border-radius:8px;margin-top:5px;overflow:hidden}
+#timerFill{width:100%;height:100%;background:linear-gradient(90deg,#7ed8bf,#f9dc91);transition:width .35s linear}
+.urgent #popupClock{color:#ff936e}
+.urgent #timerFill{background:#ff936e}
+#popupInstruction{font-size:clamp(11px,4.5cqw,14px);line-height:1.2;margin:0;color:#e1e9da;text-wrap:balance}
+.popup-actions{display:flex;justify-content:center;width:100%;gap:8px}
+.popup-actions button{background:linear-gradient(135deg,#f8e9b3,#c6a15a);color:#10251c;border:1px solid #fff3c9;border-radius:7px;min-height:44px;max-width:100%;padding:8px 12px;font-size:clamp(11px,4.7cqw,15px);letter-spacing:.015em;font-weight:900;box-shadow:0 3px 15px #0005;touch-action:manipulation}
+#winnerPopup[data-phase=expired] #popupTitle{color:#ff936e}
+#winnerPopup[data-phase=won] #popupTitle{color:#a5e9c4}
+/* The short variant fits an iPhone portrait stage and landscape browser chrome. */
+#winnerPopup.tight{padding:8px 10px;border-radius:10px}
+#winnerPopup.tight .winner-content{gap:4px}
+#winnerPopup.tight .winner-brand{display:none}
+#winnerPopup.tight #popupTitle{font-size:clamp(14px,7.2cqw,20px)}
+#winnerPopup.tight #popupName{font-size:clamp(19px,9.5cqw,28px)}
+#winnerPopup.tight #popupClock{font-size:clamp(29px,15cqw,42px)}
+#winnerPopup.tight #popupInstruction{font-size:11px;line-height:1.13}
+#winnerPopup.tight .timer-track{height:3px;margin-top:3px}
+#winnerPopup.tight .popup-actions button{min-height:44px;padding:5px 8px;font-size:11px}
+@keyframes popupReveal{from{opacity:0;transform:translate(-50%,-50%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){#winnerPopup[open]{animation:none}#timerFill{transition:none}}
+.stage-action{left:34%;top:86%;width:32%;height:10.6%;font-size:clamp(8px,2.15cqw,36px);letter-spacing:-.025em;border-radius:8px}
+.stage-action:disabled{font-size:clamp(7px,1.65cqw,27px)}
+#hub{left:43%;top:27%;width:17.6%;height:31.3%}
+
+/* Canvas-drawn button matches the broadcast preview; the native button stays interactive. */
+.stage-action,.stage-action:disabled,.stage-action:hover:not(:disabled){
+  left:33.9806%;top:88.2543%;width:30.9466%;height:10.3448%;
+  color:transparent;background:transparent;border:0;box-shadow:none;text-shadow:none;filter:none;opacity:1;border-radius:8px;
+}
+.stage-action:hover:not(:disabled){box-shadow:0 0 14px #fff1b477}
+.stage-action:focus-visible{outline:3px solid #fff1b8;outline-offset:2px}
+
+/* Touch targets on iPhones and tablets; preserve the illustrated button layout. */
+@media (pointer:coarse){
+  .toolbar button,.controls button{min-height:44px;touch-action:manipulation}
+  .controls textarea{font-size:16px}
+  .stage-action,.stage-action:disabled,.stage-action:hover:not(:disabled){top:auto;bottom:1.4009%;min-height:44px;touch-action:manipulation}
+  #hub{touch-action:manipulation}
+}
